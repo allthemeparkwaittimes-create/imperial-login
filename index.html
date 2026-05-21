@@ -1,140 +1,202 @@
-<!-- index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Galactic Empire Login</title>
+
 <style>
-body{
-  margin:0;
-  min-height:100vh;
-  background:radial-gradient(circle at top,#220000,#050505 65%);
-  color:#ddd;
-  font-family:Arial, sans-serif;
-  display:flex;
-  justify-content:center;
-  align-items:center;
+* {
+  box-sizing: border-box;
 }
-.phone{
-  width:min(430px,94vw);
-  min-height:92vh;
-  border:1px solid #333;
-  border-radius:18px;
-  background:#080808;
-  box-shadow:0 0 40px #900;
-  padding:28px;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(140, 0, 0, 0.35), transparent 35%),
+    linear-gradient(180deg, #050505, #0a0a0a 55%, #140000);
+  color: #ddd;
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
 }
-h1{
-  color:#b82929;
-  text-align:center;
-  letter-spacing:7px;
-  font-size:22px;
+
+.phone {
+  width: min(430px, 96vw);
+  min-height: 92vh;
+  border: 1px solid #2b2b2b;
+  border-radius: 18px;
+  background: rgba(5, 5, 5, 0.96);
+  box-shadow: 0 0 45px rgba(180, 0, 0, 0.55);
+  padding: 26px;
 }
-.logo{
-  width:145px;
-  height:145px;
-  margin:35px auto 25px;
-  border:12px solid #b82929;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:60px;
-  color:#b82929;
+
+.network {
+  color: #d12b2b;
+  text-align: center;
+  letter-spacing: 6px;
+  font-size: 20px;
+  margin-top: 6px;
 }
-.title{
-  text-align:center;
-  font-size:42px;
-  letter-spacing:8px;
-  margin-bottom:8px;
+
+.logo-img {
+  width: 150px;
+  height: 150px;
+  display: block;
+  margin: 34px auto 24px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 18px #900);
 }
-.sub{
-  text-align:center;
-  color:#b82929;
-  letter-spacing:5px;
-  margin-bottom:45px;
+
+.title {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 38px;
+  letter-spacing: 7px;
+  color: #e5e5e5;
 }
-.panel{
-  border:1px solid #222;
-  padding:22px;
-  border-radius:6px;
-  background:#0d0d0d;
+
+.sub {
+  text-align: center;
+  color: #d12b2b;
+  letter-spacing: 5px;
+  margin: 12px 0 38px;
 }
-label{
-  display:block;
-  color:#aaa;
-  letter-spacing:4px;
-  margin:18px 0 8px;
+
+.notice {
+  text-align: center;
+  color: #aaa;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
 }
-input{
-  width:100%;
-  padding:18px;
-  background:#050505;
-  border:1px solid #333;
-  color:white;
-  font-size:18px;
+
+.panel {
+  border: 1px solid #321010;
+  padding: 22px;
+  border-radius: 6px;
+  background: rgba(15, 15, 15, 0.86);
 }
-button{
-  width:100%;
-  margin-top:28px;
-  padding:20px;
-  background:linear-gradient(#a71919,#6e0707);
-  color:white;
-  border:1px solid #d33;
-  font-size:20px;
-  letter-spacing:5px;
+
+label {
+  display: block;
+  color: #d12b2b;
+  letter-spacing: 4px;
+  margin: 18px 0 8px;
+  font-size: 14px;
 }
-.clearance{
-  margin-top:28px;
-  border:1px solid #431010;
-  padding:22px;
-  text-align:center;
+
+input {
+  width: 100%;
+  padding: 17px;
+  background: #050505;
+  border: 1px solid #3a2424;
+  color: white;
+  font-size: 17px;
+  outline: none;
 }
-.red{color:#c92929;}
-.footer{
-  margin-top:28px;
-  text-align:center;
-  color:#666;
-  font-size:13px;
-  letter-spacing:2px;
+
+input:focus {
+  border-color: #c92929;
+  box-shadow: 0 0 12px rgba(201, 41, 41, 0.35);
+}
+
+button {
+  width: 100%;
+  margin-top: 28px;
+  padding: 20px;
+  background: linear-gradient(#a71919, #650606);
+  color: white;
+  border: 1px solid #e02b2b;
+  font-size: 19px;
+  letter-spacing: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.18);
+}
+
+.bio {
+  margin-top: 18px;
+  text-align: center;
+  color: #888;
+  letter-spacing: 2px;
+}
+
+.clearance {
+  margin-top: 28px;
+  border: 1px solid #431010;
+  padding: 22px;
+  text-align: center;
+  background: rgba(30, 0, 0, 0.32);
+}
+
+.red {
+  color: #d12b2b;
+}
+
+.clearance h2 {
+  letter-spacing: 5px;
+  font-weight: normal;
+  color: #ddd;
+}
+
+.footer {
+  margin-top: 28px;
+  text-align: center;
+  color: #666;
+  font-size: 12px;
+  letter-spacing: 2px;
 }
 </style>
 </head>
 
 <body>
-<div class="phone">
-  <h1>GALACTIC EMPIRE NETWORK</h1>
+  <div class="phone">
+    <div class="network">GALACTIC EMPIRE NETWORK</div>
 
-  <div class="logo">✦</div>
+    <img class="logo-img" src="empire-logo.png" alt="Galactic Empire Logo">
 
-  <div class="title">GALACTIC EMPIRE</div>
-  <div class="sub">HIGH SECURITY TERMINAL</div>
+    <div class="title">GALACTIC EMPIRE</div>
+    <div class="sub">HIGH SECURITY TERMINAL</div>
 
-  <form class="panel" onsubmit="login(event)">
-    <label>USER ID</label>
-    <input id="user" placeholder="Enter Imperial ID" required>
+    <div class="notice">SECURE ACCESS REQUIRED</div>
 
-    <label>PASSWORD</label>
-    <input type="password" placeholder="Enter Access Code" required>
+    <form class="panel" onsubmit="login(event)">
+      <label>USER ID</label>
+      <input id="user" placeholder="Enter Imperial ID" required>
 
-    <button type="submit">AUTHENTICATE</button>
-  </form>
+      <label>PASSWORD</label>
+      <input type="password" placeholder="Enter Access Code" required>
 
-  <div class="clearance">
-    <div class="red">SECURITY CLEARANCE</div>
-    <h2>SUPREME COMMAND</h2>
-    <p>LOCATION: <span class="red">DEATH STAR COMMAND</span></p>
-    <p>UNAUTHORIZED ACCESS IS TREASON</p>
+      <button type="submit">AUTHENTICATE</button>
+
+      <div class="bio">USE IMPERIAL BIOMETRICS</div>
+    </form>
+
+    <div class="clearance">
+      <div class="red">SECURITY CLEARANCE</div>
+      <h2>SUPREME COMMAND</h2>
+      <p>TERMINAL ID: IMP-77A-9X</p>
+      <p>LOCATION: <span class="red">DEATH STAR COMMAND</span></p>
+      <p>UNAUTHORIZED ACCESS IS TREASON</p>
+      <p class="red">PUNISHABLE BY DEATH</p>
+    </div>
+
+    <div class="footer">
+      FICTIONAL FAN-MADE ACCESS SCREEN
+    </div>
   </div>
 
-  <div class="footer">FICTIONAL FAN-MADE ACCESS SCREEN</div>
-</div>
-
 <script>
-function login(e){
-  e.preventDefault();
+function login(event) {
+  event.preventDefault();
+
   const user = document.getElementById("user").value || "Imperial Agent";
+
   localStorage.setItem("imperialUser", user);
   window.location.href = "dashboard.html";
 }
