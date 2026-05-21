@@ -1,0 +1,143 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galactic Empire Login</title>
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle at top,#220000,#050505 65%);
+  color:#ddd;
+  font-family:Arial, sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.phone{
+  width:min(430px,94vw);
+  min-height:92vh;
+  border:1px solid #333;
+  border-radius:18px;
+  background:#080808;
+  box-shadow:0 0 40px #900;
+  padding:28px;
+}
+h1{
+  color:#b82929;
+  text-align:center;
+  letter-spacing:7px;
+  font-size:22px;
+}
+.logo{
+  width:145px;
+  height:145px;
+  margin:35px auto 25px;
+  border:12px solid #b82929;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:60px;
+  color:#b82929;
+}
+.title{
+  text-align:center;
+  font-size:42px;
+  letter-spacing:8px;
+  margin-bottom:8px;
+}
+.sub{
+  text-align:center;
+  color:#b82929;
+  letter-spacing:5px;
+  margin-bottom:45px;
+}
+.panel{
+  border:1px solid #222;
+  padding:22px;
+  border-radius:6px;
+  background:#0d0d0d;
+}
+label{
+  display:block;
+  color:#aaa;
+  letter-spacing:4px;
+  margin:18px 0 8px;
+}
+input{
+  width:100%;
+  padding:18px;
+  background:#050505;
+  border:1px solid #333;
+  color:white;
+  font-size:18px;
+}
+button{
+  width:100%;
+  margin-top:28px;
+  padding:20px;
+  background:linear-gradient(#a71919,#6e0707);
+  color:white;
+  border:1px solid #d33;
+  font-size:20px;
+  letter-spacing:5px;
+}
+.clearance{
+  margin-top:28px;
+  border:1px solid #431010;
+  padding:22px;
+  text-align:center;
+}
+.red{color:#c92929;}
+.footer{
+  margin-top:28px;
+  text-align:center;
+  color:#666;
+  font-size:13px;
+  letter-spacing:2px;
+}
+</style>
+</head>
+
+<body>
+<div class="phone">
+  <h1>GALACTIC EMPIRE NETWORK</h1>
+
+  <div class="logo">✦</div>
+
+  <div class="title">GALACTIC EMPIRE</div>
+  <div class="sub">HIGH SECURITY TERMINAL</div>
+
+  <form class="panel" onsubmit="login(event)">
+    <label>USER ID</label>
+    <input id="user" placeholder="Enter Imperial ID" required>
+
+    <label>PASSWORD</label>
+    <input type="password" placeholder="Enter Access Code" required>
+
+    <button type="submit">AUTHENTICATE</button>
+  </form>
+
+  <div class="clearance">
+    <div class="red">SECURITY CLEARANCE</div>
+    <h2>SUPREME COMMAND</h2>
+    <p>LOCATION: <span class="red">DEATH STAR COMMAND</span></p>
+    <p>UNAUTHORIZED ACCESS IS TREASON</p>
+  </div>
+
+  <div class="footer">FICTIONAL FAN-MADE ACCESS SCREEN</div>
+</div>
+
+<script>
+function login(e){
+  e.preventDefault();
+  const user = document.getElementById("user").value || "Imperial Agent";
+  localStorage.setItem("imperialUser", user);
+  window.location.href = "dashboard.html";
+}
+</script>
+</body>
+</html>

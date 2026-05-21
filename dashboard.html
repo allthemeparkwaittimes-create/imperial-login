@@ -1,0 +1,84 @@
+<!-- dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imperial Dashboard</title>
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#050505,#180000);
+  color:#ddd;
+  font-family:Arial, sans-serif;
+  padding:24px;
+}
+.card{
+  max-width:900px;
+  margin:auto;
+  border:1px solid #5e1010;
+  background:#090909;
+  padding:32px;
+  box-shadow:0 0 35px #700;
+}
+h1{
+  color:#c92929;
+  letter-spacing:5px;
+}
+.box{
+  border-left:5px solid #b82929;
+  padding:18px;
+  margin:18px 0;
+  background:#120606;
+}
+button{
+  padding:14px 24px;
+  background:#8b0000;
+  color:white;
+  border:1px solid #d33;
+  letter-spacing:3px;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h1>ACCESS GRANTED</h1>
+  <h2 id="welcome"></h2>
+
+  <div class="box">
+    <strong>DIRECT SUPERVISOR:</strong><br>
+    Lord Vader
+  </div>
+
+  <div class="box">
+    <strong>ASSIGNMENT:</strong><br>
+    Darkside Operations & Strategic Command
+  </div>
+
+  <div class="box">
+    <strong>STATUS:</strong><br>
+    Fully operational
+  </div>
+
+  <button onclick="logout()">LOG OUT</button>
+</div>
+
+<script>
+const user = localStorage.getItem("imperialUser");
+
+if(!user){
+  window.location.href = "index.html";
+}
+
+document.getElementById("welcome").textContent =
+  "Welcome, " + user + ". The Empire awaits your command.";
+
+function logout(){
+  localStorage.removeItem("imperialUser");
+  window.location.href = "index.html";
+}
+</script>
+</body>
+</html>
